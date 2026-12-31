@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T06:00:00+01:00",
+  "updatedAt": "2026-12-31T08:33:27.637Z",
   "projects": [
     {
       "id": "hive",
@@ -357,12 +357,65 @@
       "project": "clips",
       "done": false,
       "detail": "Malý test bez zbytočných nákladov."
+    },
+    {
+      "id": "t-existing-solutions-audit",
+      "title": "Dokončiť audit existujúcich riešení pre všetky projekty",
+      "project": "hive",
+      "done": false,
+      "detail": "Prvý prechod: 24 registrovaných projektov a 13 GitHub repozitárov; doplniť úplný audit zdrojového kódu, licencií, CI a konkurencie."
+    },
+    {
+      "id": "t-hive-pr-reconcile",
+      "title": "Zosúladiť existujúce HIVE Pull Requesty",
+      "project": "hive",
+      "done": false,
+      "detail": "Skontrolovať závislý reťazec #3 → #6 → #7 → #8 → #9 → #10 → #11 → #13; zjednotiť Room migráciu a podpisovanie pred zlúčením."
+    },
+    {
+      "id": "t-radar-wifi-poc",
+      "title": "Overiť Wi-Fi RF prototyp MIMI RADAR",
+      "project": "radar",
+      "done": false,
+      "detail": "PR #1 pridáva ručné Wi-Fi skeny a RSSI referenčný profil; build/CI a meranie na telefóne ešte nie sú overené."
+    },
+    {
+      "id": "t-measure-arcore-poc",
+      "title": "Pripraviť ARCore Depth test pre MIMI MEASURE",
+      "project": "measure",
+      "done": false,
+      "detail": "Moto G77 je na oficiálnom zozname zariadení s Depth API; najprv otestovať dva body a chybu merania."
+    },
+    {
+      "id": "t-ai-launcher-update-audit",
+      "title": "Overiť aktualizácie MIMI AI a Launcher",
+      "project": "ai",
+      "done": false,
+      "detail": "Zosúladiť dokumentáciu package ID, versionCode, podpisový certifikát a zachovanie dát pred ďalšími APK."
+    },
+    {
+      "id": "t-study-ocr-reuse",
+      "title": "Využiť existujúce OCR a opakovanie učiva v MIMI STUDY",
+      "project": "study",
+      "done": false,
+      "detail": "Vyhodnotiť ML Kit OCR pre slovenčinu a Anki/FSRS interoperabilitu; nevyvíjať OCR ani algoritmus opakovania od nuly."
+    },
+    {
+      "id": "t-clips-existing-engine",
+      "title": "Otestovať hotový engine pre MIMI CLIPS",
+      "project": "clips",
+      "done": false,
+      "detail": "Porovnať AutoClip a existujúce cloudové služby; preveriť licencie, modely, cenu a možnosť cloudového spracovania."
     }
   ],
   "history": [
     {
       "time": "2026-12-31T06:00:00+01:00",
       "text": "Centrálny register vytvorený z doteraz známych rozhodnutí a projektových poznámok. Neznáme stavy sú označené ako návrhy/odhady."
+    },
+    {
+      "time": "2026-12-31T08:33:27.637Z",
+      "text": "Spustený EXISTING SOLUTIONS FIRST audit: 24 projektov v registri, 13 GitHub repozitárov. Otvorené sú oddelené návrhové PR pre RADAR, MEASURE a opravy dokumentácie; bez zmeny produkčných APK."
     }
   ]
 }
