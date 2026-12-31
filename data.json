@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T08:33:27.637Z",
+  "updatedAt": "2026-12-31T11:06:50.432Z",
   "projects": [
     {
       "id": "hive",
@@ -321,14 +321,14 @@
       "title": "Auditovať HIVE pred ďalším APK",
       "project": "hive",
       "done": false,
-      "detail": "Podpis, applicationId, versionCode, minSdk, ABI, migrácie a zachovanie dát."
+      "detail": "P0 čiastočne hotové: Room 6→7 migrácia zlúčená; applicationId com.mimilabs.hive, versionCode 2, minSdk 26, targetSdk 35 zachované. Pred APK ešte porovnať podpis aktuálne nainštalovaného HIVE."
     },
     {
       "id": "t-hive-core",
       "title": "Stabilizovať lokálne jadro HIVE",
       "project": "hive",
       "done": false,
-      "detail": "Najprv lokálne jadro + jeden agent."
+      "detail": "P0 blokované CI: PR #3 zosúladený s Room v7, ale nové CI behy zlyhávajú ešte pred spustením job krokov; bez test/build dôkazu zatiaľ nezlučovať."
     },
     {
       "id": "t-business-pilot",
@@ -370,7 +370,7 @@
       "title": "Zosúladiť existujúce HIVE Pull Requesty",
       "project": "hive",
       "done": false,
-      "detail": "Skontrolovať závislý reťazec #3 → #6 → #7 → #8 → #9 → #10 → #11 → #13; zjednotiť Room migráciu a podpisovanie pred zlúčením."
+      "detail": "PR #1 zlúčený. PR #3 má opravený konflikt Room v7 a čaká na vykonateľný CI beh. PR #20 pridáva bezpečnú signing gate; APK sa nezverejní bez stabilného podpisu."
     },
     {
       "id": "t-radar-wifi-poc",
@@ -391,7 +391,7 @@
       "title": "Overiť aktualizácie MIMI AI a Launcher",
       "project": "ai",
       "done": false,
-      "detail": "Zosúladiť dokumentáciu package ID, versionCode, podpisový certifikát a zachovanie dát pred ďalšími APK."
+      "detail": "Zistené: MIMI AI sk.mimi.ai v0.6.1 (versionCode 39), Launcher com.example.mimilauncher v0.3.3 (versionCode 6), minSdk 26/targetSdk 35; oba repozitáre obsahujú rovnaký existujúci debug kľúč. PR #2 v oboch repozitároch pridáva fingerprint APK do CI. Treba porovnať s nainštalovanými APK."
     },
     {
       "id": "t-study-ocr-reuse",
@@ -406,6 +406,27 @@
       "project": "clips",
       "done": false,
       "detail": "Porovnať AutoClip a existujúce cloudové služby; preveriť licencie, modely, cenu a možnosť cloudového spracovania."
+    },
+    {
+      "id": "t-p0-hive-installed-cert",
+      "title": "Porovnať podpis aktuálne nainštalovaného HIVE",
+      "project": "hive",
+      "done": false,
+      "detail": "Potrebujeme SHA-256 certifikátu APK nainštalovaného v telefóne. Kým nie je porovnaný so stabilným CI kľúčom, HIVE APK sa nesmie ponúknuť na in-place update."
+    },
+    {
+      "id": "t-p0-github-secrets",
+      "title": "Nastaviť stabilné HIVE signing secrets",
+      "project": "hive",
+      "done": false,
+      "detail": "Po overení existujúceho podpisu nastaviť MIMI_DEBUG_KEYSTORE_BASE64, MIMI_DEBUG_KEYSTORE_PASSWORD, MIMI_DEBUG_KEY_ALIAS a MIMI_DEBUG_KEY_PASSWORD v GitHub Actions. ChatGPT konektor nemá prístup na správu secrets."
+    },
+    {
+      "id": "t-p0-ci-runner",
+      "title": "Obnoviť vykonateľné GitHub Actions behy",
+      "project": "hive",
+      "done": false,
+      "detail": "HIVE PR #3 a #20 a Launcher PR #2 zlyhávajú pred prvým job krokom; opakované spustenia zatiaľ nepriniesli logy. Overiť GitHub runner infraštruktúru."
     }
   ],
   "history": [
@@ -416,6 +437,10 @@
     {
       "time": "2026-12-31T08:33:27.637Z",
       "text": "Spustený EXISTING SOLUTIONS FIRST audit: 24 projektov v registri, 13 GitHub repozitárov. Otvorené sú oddelené návrhové PR pre RADAR, MEASURE a opravy dokumentácie; bez zmeny produkčných APK."
+    },
+    {
+      "time": "2026-12-31T11:06:50.432Z",
+      "text": "P0 realizácia: zlúčená Room v7 migrácia v HIVE PR #1; HIVE capability PR #3 zosúladený s Room v7, ale blokuje ho GitHub Actions runner failure pred prvým krokom; HIVE PR #20 a AI/Launcher PR #2 pripravujú kontrolu podpisových odtlačkov a bezpečné publikovanie APK."
     }
   ]
 }
