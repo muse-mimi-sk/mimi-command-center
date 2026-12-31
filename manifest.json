@@ -1,0 +1,12 @@
+{
+  "name": "MIMI LABS Command Center",
+  "short_name": "MIMI LABS",
+  "description": "Riadiace centrum projektov MIMI LABS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b14",
+  "theme_color": "#090b14",
+  "lang": "sk",
+  "icons": []
+}
